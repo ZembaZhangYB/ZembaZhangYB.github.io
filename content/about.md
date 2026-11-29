@@ -1,25 +1,26 @@
 ---
-title: "关于"
+title: "你好"
 date: 2026-11-01
 ShowToc: false
 ShowReadingTime: false
 ---
 
-## 我是谁
+## 个人经历
 
-数据基础设施方向的开发工程师。做过任务调度平台(基于 Quartz 二次开发,类 Airflow 的自研系统),现在关注自动驾驶领域的数据闭环与场景挖掘。
+- 2020-2027 于吉林大学软件学院攻读本硕
+- 2025-2026 于长城汽车、iQIYI、Shopee 任数据架构实习生
+- 2027-至今 于 Plus.ai 任 L4 数据架构工程师
+- 现居沈阳/苏州
 
-## 我在做什么
+## 个人介绍
 
-**数据基础设施**:任务调度、依赖管理、数据质量、元数据与血缘。核心问题是——这条数据链路转一圈要多久,瓶颈在哪一环。
+从不积极，偶尔认真，时常摸鱼，总是躺平，天天开心
 
-**自动驾驶数据闭环**:采集、回传、挖掘、标注、训练、评测、发版。核心矛盾是从 99.999% 的无效数据里找出那 0.001% 有用的。
+拒绝技术分享与交流（好吧其实可以交流），欢迎找我踢足球、玩音乐、聊下厨、聊游戏，不是工作都能聊。
 
-**联邦生成模型**:FedGAN 方向,研究 non-IID 场景下的模式崩溃与隐私权衡。
+## 找到我
 
-## 联系方式
-
-- GitHub:[ZembaZhangYB](https://github.com/ZembaZhangYB)
-- Email:you@example.com(请改成你的邮箱)
-
-> 这个站点用 Hugo + PaperMod 搭建,源码在 [ZembaZhangYB.github.io](https://github.com/ZembaZhangYB/ZembaZhangYB.github.io)。
+- GitHub：[ZembaZhangYB](https://github.com/ZembaZhangYB)
+- Email：zembazhangyb@163.com
+- Steam：965343005 @加藤惠今天吃雪绵豆沙
+- 微信公众号：@舟扬波

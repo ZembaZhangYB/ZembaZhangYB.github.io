@@ -81,7 +81,7 @@ params:
     imageWidth: 170
     imageHeight: 170
     buttons:
-      - name: 关于我
+      - name: 你好
         url: "/about/"
       - name: 博客
         url: "/posts/"
@@ -94,7 +94,7 @@ params:
     - name: github
       url: "https://github.com/ZembaZhangYB"
     - name: email
-      url: "mailto:you@example.com"
+      url: "mailto:zembazhangyb@163.com"
     - name: rss
       url: "/index.xml"
 
@@ -118,7 +118,7 @@ menu:
       url: /projects/
       weight: 30
     - identifier: about
-      name: 关于
+      name: 你好
       url: /about/
       weight: 40
     - identifier: search
