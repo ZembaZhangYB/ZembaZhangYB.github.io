@@ -85,7 +85,7 @@ params:
         url: "/about/"
       - name: 博客
         url: "/posts/"
-      - name: 论文
+      - name: 成果
         url: "/publications/"
       - name: 项目
         url: "/projects/"
@@ -117,7 +117,7 @@ menu:
       url: /posts/
       weight: 10
     - identifier: publications
-      name: 论文
+      name: 成果
       url: /publications/
       weight: 20
     - identifier: categories

@@ -1,30 +1,24 @@
 ---
-title: "论文"
-description: "学术成果与在研工作"
+title: "成果"
+description: "论文、专利与其他成果"
 ShowToc: false
 ShowReadingTime: false
 ---
 
-## 在研
+## 论文
 
-**Federated Generative Adversarial Networks under Non-IID Settings**
-*硕士毕业论文,进行中,2026 —*
+希望以后会有，敬请期待……
 
-研究客户端数据异构条件下,本地判别器过拟合导致的全局生成器模式崩溃问题,探索判别器正则与聚合策略的改进。同时对比联邦扩散模型作为基线。
+## 专利
 
-> 状态说明:此条目为占位,请在 `content/publications/_index.md` 中替换为你的真实信息。
+[1] 我. 一种多层纵横联邦生成对抗网络数据增强方法：中国，ZL 2026 1 0093736.0[P]. 2026-05-26
 
-## 发表
+## 其他
 
-*暂无。*
+[1] 我. 边缘计算智能数据处理业务调度平台 V1.0：中国，26SR0128809[CP]. 2026. 中国版权保护中心
 
-## 阅读笔记
+[2] 我. 学业奖学金、优秀毕业生、优秀学生干部、优秀研究生（校级）. 吉林大学
 
-整理中的文献地图(按"问题 × 技术路线"组织):
+[3] 我. 吉林大学男子足球院系杯团体季军（校级）. 2026-05-12. 吉林大学
 
-| 方向 | 代表工作 |
-|---|---|
-| FedGAN 基础 | Rasouli et al., FedGAN, arXiv:2006.07228, 2020 |
-| 通信高效 | PS-FedGAN |
-| 隐私增强 | RDP-FedGAN (IEEE TVT 2025); CryptoGAN (IEEE TCSS 2025) |
-| 应用与变体 | HFL-GAN (Applied Intelligence 2024); SCGAN (Information Fusion 2024) |
+[4] 我. Painkiller、NotSet 乐队优秀吉他手（校级）. 2026. 吉林大学
