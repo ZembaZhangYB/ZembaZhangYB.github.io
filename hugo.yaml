@@ -95,8 +95,9 @@ params:
       url: "https://github.com/ZembaZhangYB"
     - name: email
       url: "mailto:zembazhangyb@163.com"
-    - name: rss
-      url: "/index.xml"
+    - name: steam
+      url: "https://steamcommunity.com/profiles/76561198925608733/"
+      title: "Steam"
 
   editPost:
     URL: "https://github.com/ZembaZhangYB/ZembaZhangYB.github.io/blob/main/content"
