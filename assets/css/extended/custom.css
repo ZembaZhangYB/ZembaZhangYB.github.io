@@ -1,0 +1,16 @@
+/* 自定义样式：学术风格微调 */
+
+.post-content h2 {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: .3rem;
+}
+
+/* 论文页表格更紧凑 */
+.post-content table {
+  font-size: .92em;
+}
+
+/* 首页 profile 区域留白更舒服 */
+.profile_inner {
+  margin-bottom: 1.5rem;
+}

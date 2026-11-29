@@ -1,0 +1,127 @@
+baseURL: "https://zembazhangyb.github.io/"
+title: "Zemba Zhang"
+theme: "PaperMod"
+
+languageCode: "zh-cn"
+defaultContentLanguage: "zh"
+hasCJKLanguage: true
+
+enableRobotsTXT: true
+buildDrafts: false
+buildFuture: false
+buildExpired: false
+enableEmoji: true
+enableGitInfo: true
+
+pagination:
+  pagerSize: 10
+
+outputs:
+  home:
+    - HTML
+    - RSS
+    - JSON
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: true
+  highlight:
+    noClasses: false
+    anchorLineNos: true
+    codeFences: true
+    guessSyntax: true
+    lineNos: true
+    style: monokai
+
+params:
+  env: production
+  title: "Zemba Zhang"
+  description: "数据基础设施 / 自动驾驶数据闭环 / 联邦生成模型"
+  keywords: [数据平台, 任务调度, 自动驾驶, 数据闭环, 联邦学习, FedGAN]
+  author: "Zemba Zhang"
+
+  defaultTheme: auto
+  disableThemeToggle: false
+
+  ShowReadingTime: true
+  ShowShareButtons: false
+  ShowPostNavLinks: true
+  ShowBreadCrumbs: true
+  ShowCodeCopyButtons: true
+  ShowWordCount: true
+  ShowRssButtonInSectionTermList: true
+  ShowFullTextinRSS: true
+  UseHugoToc: true
+  hideSummary: false
+  showtoc: true
+  tocopen: false
+
+  comments: false
+  hidemeta: false
+  disableSpecial1stPost: false
+  disableScrollToTop: false
+
+  assets:
+    disableHLJS: true
+    favicon: "/favicon.svg"
+    favicon16x16: "/favicon.svg"
+    favicon32x32: "/favicon.svg"
+
+  label:
+    text: "Zemba Zhang"
+    iconHeight: 35
+
+  profileMode:
+    enabled: true
+    title: "Zemba Zhang"
+    subtitle: "数据基础设施 · 自动驾驶数据闭环 · 联邦生成模型"
+    imageUrl: "/avatar.svg"
+    imageTitle: "Zemba Zhang"
+    imageWidth: 170
+    imageHeight: 170
+    buttons:
+      - name: 关于我
+        url: "/about/"
+      - name: 博客
+        url: "/posts/"
+      - name: 论文
+        url: "/publications/"
+      - name: 项目
+        url: "/projects/"
+
+  socialIcons:
+    - name: github
+      url: "https://github.com/ZembaZhangYB"
+    - name: email
+      url: "mailto:you@example.com"
+    - name: rss
+      url: "/index.xml"
+
+  editPost:
+    URL: "https://github.com/ZembaZhangYB/ZembaZhangYB.github.io/blob/main/content"
+    Text: "在 GitHub 上编辑"
+    appendFilePath: true
+
+menu:
+  main:
+    - identifier: posts
+      name: 博客
+      url: /posts/
+      weight: 10
+    - identifier: publications
+      name: 论文
+      url: /publications/
+      weight: 20
+    - identifier: projects
+      name: 项目
+      url: /projects/
+      weight: 30
+    - identifier: about
+      name: 关于
+      url: /about/
+      weight: 40
+    - identifier: search
+      name: 搜索
+      url: /search/
+      weight: 50
