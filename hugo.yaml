@@ -37,7 +37,7 @@ markup:
 params:
   env: production
   title: "Zemba Zhang"
-  description: "数据基础设施 / 自动驾驶数据闭环 / 联邦生成模型"
+  description: "Data Infra · Data Agent · Data for L4"
   keywords: [数据平台, 任务调度, 自动驾驶, 数据闭环, 联邦学习, FedGAN]
   author: "Zemba Zhang"
 
@@ -75,8 +75,8 @@ params:
   profileMode:
     enabled: true
     title: "Zemba Zhang"
-    subtitle: "数据基础设施 · 自动驾驶数据闭环 · 联邦生成模型"
-    imageUrl: "/avatar.svg"
+    subtitle: "Data Infra · Data Agent · Data for L4"
+    imageUrl: "/me.jpg"
     imageTitle: "Zemba Zhang"
     imageWidth: 170
     imageHeight: 170
