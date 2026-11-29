@@ -1,0 +1,131 @@
+{{- define "main" }}
+
+<header class="page-header">
+  {{- partial "breadcrumbs.html" . }}
+  <h1>
+    {{ .Title }}
+    {{- if and (or (eq .Kind `term`) (eq .Kind `section`)) (.Param "ShowRssButtonInSectionTermList") }}
+    {{- with .OutputFormats.Get "rss" }}
+    <a href="{{ .RelPermalink }}" title="RSS" aria-label="RSS">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" height="23">
+        <path d="M4 11a9 9 0 0 1 9 9" />
+        <path d="M4 4a16 16 0 0 1 16 16" />
+        <circle cx="5" cy="19" r="1" />
+      </svg>
+    </a>
+    {{- end }}
+    {{- end }}
+  </h1>
+  {{- if .Description }}
+  <div class="post-description">
+    {{ .Description | markdownify }}
+  </div>
+  {{- end }}
+</header>
+
+{{- if .Content }}
+<div class="post-content md-content">
+  {{ .Content }}
+</div>
+{{- end }}
+
+{{- $pages := .RegularPages.ByDate.Reverse }}
+{{- $cats := site.Params.blogCategories | default (slice) }}
+
+<div class="blog-toolbar">
+  <div class="blog-search-wrap">
+    <svg class="blog-search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20 20-3.5-3.5" />
+    </svg>
+    <input id="blog-search" type="search" placeholder="在博客内搜索标题、摘要、标签…" aria-label="博客内搜索"
+      autocomplete="off" spellcheck="false">
+  </div>
+  <div id="blog-filters" class="blog-filters">
+    <button type="button" class="filter-chip is-active" data-cat="all">全部<span class="chip-count">{{ len $pages }}</span></button>
+    {{- range $cats }}
+    {{- $c := . }}
+    {{- $n := len (where $pages "Params.categories" "intersect" (slice $c)) }}
+    <button type="button" class="filter-chip" data-cat="{{ $c }}">{{ $c }}<span class="chip-count">{{ $n }}</span></button>
+    {{- end }}
+  </div>
+</div>
+
+<div id="blog-list">
+  {{- range $pages }}
+  {{- $catStr := delimit (.Params.categories | default (slice)) "," }}
+  {{- $tagStr := delimit (.Params.tags | default (slice)) " " }}
+  <article class="post-entry" data-cats="{{ $catStr }}"
+    data-search="{{ .Title }} {{ .Summary | plainify }} {{ $tagStr }} {{ $catStr }}">
+    {{- $isHidden := (.Param "cover.hiddenInList") | default (.Param "cover.hidden") | default false }}
+    {{- partial "cover.html" (dict "cxt" . "IsSingle" false "isHidden" $isHidden) }}
+    <header class="entry-header">
+      <h2 class="entry-hint-parent">
+        {{- .Title }}
+        {{- with .Params.categories }}
+        <span class="entry-cats">{{- range . }}<span class="entry-cat">{{ . }}</span>{{- end }}</span>
+        {{- end }}
+      </h2>
+    </header>
+    {{- if (ne (.Param "hideSummary") true) }}
+    <div class="entry-content">
+      <p>{{ .Summary | plainify | htmlUnescape }}{{ if .Truncated }}...{{ end }}</p>
+    </div>
+    {{- end }}
+    {{- if not (.Param "hideMeta") }}
+    <footer class="entry-footer">
+      {{- partial "post_meta.html" . -}}
+    </footer>
+    {{- end }}
+    <a class="entry-link" aria-label="post link to {{ .Title | plainify }}" href="{{ .Permalink }}"></a>
+  </article>
+  {{- end }}
+</div>
+
+<div id="blog-empty" class="blog-empty" hidden>
+  没有匹配的文章。换个关键词,或者点「全部」看看。
+</div>
+
+<script>
+(function () {
+  var input = document.getElementById('blog-search');
+  var chipBox = document.getElementById('blog-filters');
+  var list = document.getElementById('blog-list');
+  var empty = document.getElementById('blog-empty');
+  if (!input || !list) return;
+
+  var entries = Array.prototype.slice.call(list.querySelectorAll('.post-entry'));
+  var chips = Array.prototype.slice.call(chipBox.querySelectorAll('.filter-chip'));
+  var activeCat = 'all';
+
+  function norm(s) { return (s || '').toLowerCase(); }
+
+  function apply() {
+    var q = norm(input.value.trim());
+    var shown = 0;
+    entries.forEach(function (el) {
+      var cats = (el.getAttribute('data-cats') || '').split(',');
+      var okCat = activeCat === 'all' || cats.indexOf(activeCat) >= 0;
+      var okQ = !q || norm(el.getAttribute('data-search')).indexOf(q) >= 0;
+      var ok = okCat && okQ;
+      el.style.display = ok ? '' : 'none';
+      if (ok) shown++;
+    });
+    empty.hidden = shown !== 0;
+  }
+
+  input.addEventListener('input', apply);
+  chips.forEach(function (c) {
+    c.addEventListener('click', function () {
+      chips.forEach(function (x) { x.classList.remove('is-active'); });
+      c.classList.add('is-active');
+      activeCat = c.getAttribute('data-cat');
+      apply();
+    });
+  });
+})();
+</script>
+
+{{- end }}

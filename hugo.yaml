@@ -90,6 +90,12 @@ params:
       - name: 项目
         url: "/projects/"
 
+  blogCategories:
+    - "足球"
+    - "技术"
+    - "音乐"
+    - "烹饪"
+
   socialIcons:
     - name: github
       url: "https://github.com/ZembaZhangYB"
@@ -114,6 +120,10 @@ menu:
       name: 论文
       url: /publications/
       weight: 20
+    - identifier: categories
+      name: 分类
+      url: /categories/
+      weight: 15
     - identifier: projects
       name: 项目
       url: /projects/
