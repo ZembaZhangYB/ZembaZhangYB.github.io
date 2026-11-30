@@ -5,7 +5,7 @@
 </header>
 
 <div id="ed-gate" class="ed-gate">
-  <p class="ed-gate-hint">输入密码以解锁编辑器</p>
+  <p class="ed-gate-hint">输入密码后可以新建或编辑文章</p>
   <div class="ed-gate-row">
     <input id="ed-pwd" type="password" placeholder="密码" autocomplete="off" inputmode="numeric">
     <button id="ed-pwd-btn" type="button">解锁</button>
@@ -14,66 +14,18 @@
 </div>
 
 <div id="ed-app" class="ed-app" hidden>
-  <div id="ed-token-box" class="ed-token-box" hidden>
-    <p>首次使用需要填入一个 GitHub Token（只需一次，仅存在本机浏览器）。</p>
-    <p class="ed-tip">建议使用 Fine-grained Token，只勾选本仓库的 <b>Contents: Read and write</b>。</p>
-    <div class="ed-gate-row">
-      <input id="ed-token" type="password" placeholder="github_pat_…" autocomplete="off">
-      <button id="ed-token-btn" type="button">保存</button>
-    </div>
-    <p id="ed-token-err" class="ed-err"></p>
+  <div class="ed-toolbar">
+    <a id="ed-new" class="ed-btn ed-btn-primary" href="#" target="_blank" rel="noopener">+ 新建文章</a>
+    <a class="ed-btn" href="https://github.com/ZembaZhangYB/ZembaZhangYB.github.io/tree/main/content/posts"
+      target="_blank" rel="noopener">在 GitHub 查看全部</a>
+    <button id="ed-lock" class="ed-btn" type="button">锁定</button>
   </div>
 
-  <div id="ed-main" class="ed-main" hidden>
-    <div class="ed-sidebar">
-      <button id="ed-new" type="button" class="ed-new">+ 新建文章</button>
-      <div id="ed-list" class="ed-list">加载中…</div>
-      <button id="ed-lock" type="button" class="ed-lock">锁定</button>
-    </div>
+  <p class="ed-tip">
+    新建和编辑都在 GitHub 的在线编辑器里完成，保存后会自动触发构建，约一分钟上线。
+  </p>
 
-    <div class="ed-pane">
-      <div class="ed-field">
-        <label for="ed-title">标题</label>
-        <input id="ed-title" type="text" placeholder="文章标题">
-      </div>
-      <div class="ed-row">
-        <div class="ed-field">
-          <label for="ed-slug">文件名</label>
-          <input id="ed-slug" type="text" placeholder="my-post">
-        </div>
-        <div class="ed-field">
-          <label for="ed-date">日期</label>
-          <input id="ed-date" type="date">
-        </div>
-        <div class="ed-field">
-          <label for="ed-cat">分类</label>
-          <select id="ed-cat">
-            <option value="技术">技术</option>
-            <option value="生活">生活</option>
-            <option value="足球">足球</option>
-            <option value="音乐">音乐</option>
-          </select>
-        </div>
-      </div>
-      <div class="ed-field">
-        <label for="ed-tags">标签（逗号分隔）</label>
-        <input id="ed-tags" type="text" placeholder="调度, 架构">
-      </div>
-      <div class="ed-field">
-        <label for="ed-summary">摘要</label>
-        <input id="ed-summary" type="text" placeholder="一句话摘要，显示在列表里">
-      </div>
-      <div class="ed-field">
-        <label for="ed-body">正文（Markdown）</label>
-        <textarea id="ed-body" rows="18" placeholder="## 小标题&#10;&#10;正文…"></textarea>
-      </div>
-      <div class="ed-actions">
-        <button id="ed-save" type="button" class="ed-save">保存并发布</button>
-        <span id="ed-msg" class="ed-msg"></span>
-      </div>
-      <p class="ed-tip">保存后会自动触发 GitHub Actions 构建，约 1 分钟后上线。</p>
-    </div>
-  </div>
+  <div id="ed-list" class="ed-list">加载中…</div>
 </div>
 
 <script>
@@ -81,110 +33,74 @@
   var OWNER = 'ZembaZhangYB';
   var REPO = 'ZembaZhangYB.github.io';
   var DIR = 'content/posts';
-  var PWD = 'MjAwMjA4MTU='; // base64: 仅用于遮蔽，不是安全措施
-
-  var K_TOKEN = 'zemba_ed_token';
-  var K_UNLOCK = 'zemba_ed_unlock';
+  var PASSWORD = '20020815';
 
   var gate = document.getElementById('ed-gate');
   var app = document.getElementById('ed-app');
-  var main = document.getElementById('ed-main');
-  var tokenBox = document.getElementById('ed-token-box');
   var listBox = document.getElementById('ed-list');
-  var msg = document.getElementById('ed-msg');
+  var newBtn = document.getElementById('ed-new');
 
-  var f = {
-    title: document.getElementById('ed-title'),
-    slug: document.getElementById('ed-slug'),
-    date: document.getElementById('ed-date'),
-    cat: document.getElementById('ed-cat'),
-    tags: document.getElementById('ed-tags'),
-    summary: document.getElementById('ed-summary'),
-    body: document.getElementById('ed-body')
-  };
-
-  var currentSha = null;
-  var currentPath = null;
-
-  function b64enc(s) { return btoa(unescape(encodeURIComponent(s))); }
-  function b64dec(s) { return decodeURIComponent(escape(atob(s.replace(/\s/g, '')))); }
-  function token() { return localStorage.getItem(K_TOKEN) || ''; }
-
-  function say(text, kind) {
-    msg.textContent = text;
-    msg.className = 'ed-msg' + (kind ? ' ed-msg-' + kind : '');
+  function today() {
+    return new Date().toISOString().slice(0, 10);
   }
 
-  // ---------- 密码 ----------
+  function template() {
+    return [
+      '---',
+      'title: "新文章"',
+      'date: ' + today(),
+      'categories: ["技术"]',
+      'tags: []',
+      'summary: ""',
+      '---',
+      '',
+      '## 小标题',
+      '',
+      '正文…',
+      ''
+    ].join('\n');
+  }
+
+  newBtn.href = 'https://github.com/' + OWNER + '/' + REPO +
+    '/new/main?filename=' + encodeURIComponent(DIR + '/new-post.md') +
+    '&value=' + encodeURIComponent(template());
+
+  function unlock() {
+    gate.hidden = true;
+    app.hidden = false;
+    loadList();
+  }
+
+  function lock() {
+    gate.hidden = false;
+    app.hidden = true;
+    document.getElementById('ed-pwd').value = '';
+  }
+
   document.getElementById('ed-pwd-btn').addEventListener('click', function () {
-    var v = document.getElementById('ed-pwd').value;
-    if (btoa(v) === PWD) {
-      sessionStorage.setItem(K_UNLOCK, '1');
-      gate.hidden = true;
-      app.hidden = false;
-      afterUnlock();
+    var v = document.getElementById('ed-pwd').value.trim();
+    if (v === PASSWORD) {
+      document.getElementById('ed-gate-err').textContent = '';
+      unlock();
     } else {
       document.getElementById('ed-gate-err').textContent = '密码不对';
     }
   });
+
   document.getElementById('ed-pwd').addEventListener('keydown', function (e) {
     if (e.key === 'Enter') document.getElementById('ed-pwd-btn').click();
   });
 
-  document.getElementById('ed-lock').addEventListener('click', function () {
-    sessionStorage.removeItem(K_UNLOCK);
-    location.reload();
-  });
-
-  function afterUnlock() {
-    if (!token()) {
-      tokenBox.hidden = false;
-      main.hidden = true;
-      return;
-    }
-    tokenBox.hidden = true;
-    main.hidden = false;
-    loadList();
-  }
-
-  // ---------- Token ----------
-  document.getElementById('ed-token-btn').addEventListener('click', function () {
-    var t = document.getElementById('ed-token').value.trim();
-    if (!/^github_pat_|^ghp_/.test(t)) {
-      document.getElementById('ed-token-err').textContent = '看起来不像 GitHub Token';
-      return;
-    }
-    localStorage.setItem(K_TOKEN, t);
-    tokenBox.hidden = true;
-    main.hidden = false;
-    loadList();
-  });
-
-  // ---------- API ----------
-  function api(path, opts) {
-    opts = opts || {};
-    opts.headers = Object.assign({
-      'Authorization': 'Bearer ' + token(),
-      'Accept': 'application/vnd.github+json'
-    }, opts.headers || {});
-    return fetch('https://api.github.com/repos/' + OWNER + '/' + REPO + path, opts)
-      .then(function (r) {
-        return r.text().then(function (t) {
-          var d = null;
-          try { d = t ? JSON.parse(t) : null; } catch (e) { d = null; }
-          if (!r.ok) {
-            var err = new Error((d && d.message) || ('HTTP ' + r.status));
-            err.status = r.status;
-            throw err;
-          }
-          return d;
-        });
-      });
-  }
+  document.getElementById('ed-lock').addEventListener('click', lock);
 
   function loadList() {
     listBox.textContent = '加载中…';
-    api('/contents/' + DIR + '?ref=main').then(function (items) {
+    fetch('https://api.github.com/repos/' + OWNER + '/' + REPO + '/contents/' + DIR + '?ref=main', {
+      headers: { 'Accept': 'application/vnd.github+json' }
+    }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function (items) {
       listBox.innerHTML = '';
       var files = (items || []).filter(function (i) {
         return i.type === 'file' && /\.md$/.test(i.name);
@@ -194,109 +110,27 @@
         return;
       }
       files.forEach(function (i) {
-        var b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'ed-item';
-        b.textContent = i.name.replace(/\.md$/, '');
-        b.addEventListener('click', function () { openPost(i.path); });
-        listBox.appendChild(b);
+        var row = document.createElement('a');
+        row.className = 'ed-row-item';
+        row.target = '_blank';
+        row.rel = 'noopener';
+        row.href = 'https://github.com/' + OWNER + '/' + REPO + '/edit/main/' + i.path;
+
+        var name = document.createElement('span');
+        name.className = 'ed-row-name';
+        name.textContent = i.name.replace(/\.md$/, '');
+
+        var hint = document.createElement('span');
+        hint.className = 'ed-row-hint';
+        hint.textContent = '编辑';
+
+        row.appendChild(name);
+        row.appendChild(hint);
+        listBox.appendChild(row);
       });
     }).catch(function (e) {
-      if (e.status === 401) {
-        localStorage.removeItem(K_TOKEN);
-        listBox.textContent = 'Token 无效，请锁定后重新输入';
-      } else {
-        listBox.textContent = '加载失败：' + e.message;
-      }
+      listBox.textContent = '文章列表加载失败：' + e.message;
     });
-  }
-
-  function openPost(path) {
-    say('读取中…');
-    api('/contents/' + path + '?ref=main').then(function (data) {
-      var text = b64dec(data.content);
-      currentSha = data.sha;
-      currentPath = path;
-      var fm = {};
-      var m = text.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
-      if (m) {
-        m[1].split('\n').forEach(function (line) {
-          var kv = line.match(/^(\w+):\s*(.*)$/);
-          if (kv) fm[kv[1]] = kv[2].replace(/^["']|["']$/g, '');
-        });
-        f.body.value = m[2];
-      } else {
-        f.body.value = text;
-      }
-      f.title.value = fm.title || '';
-      f.date.value = fm.date || '';
-      f.summary.value = fm.summary || '';
-      var cat = (fm.categories || '').replace(/[\[\]"]/g, '');
-      if (cat) f.cat.value = cat.split(',')[0].trim();
-      f.tags.value = (fm.tags || '').replace(/[\[\]"]/g, '');
-      f.slug.value = path.split('/').pop().replace(/\.md$/, '');
-      say('');
-    }).catch(function (e) { say('读取失败：' + e.message, 'err'); });
-  }
-
-  document.getElementById('ed-new').addEventListener('click', function () {
-    currentSha = null;
-    currentPath = null;
-    f.title.value = '';
-    f.slug.value = '';
-    f.date.value = new Date().toISOString().slice(0, 10);
-    f.summary.value = '';
-    f.tags.value = '';
-    f.body.value = '## 小标题\n\n正文…\n';
-    say('新文章');
-  });
-
-  document.getElementById('ed-save').addEventListener('click', function () {
-    var title = f.title.value.trim();
-    var slug = f.slug.value.trim();
-    var body = f.body.value;
-    if (!title) { say('标题不能为空', 'err'); return; }
-    if (!slug) { say('文件名不能为空', 'err'); return; }
-
-    var date = f.date.value || new Date().toISOString().slice(0, 10);
-    var tags = f.tags.value.split(/[,，]/).map(function (s) { return s.trim(); })
-      .filter(Boolean).map(function (s) { return '"' + s + '"'; }).join(', ');
-
-    var fm = '---\n' +
-      'title: "' + title.replace(/"/g, "'") + '"\n' +
-      'date: ' + date + '\n' +
-      'categories: ["' + f.cat.value + '"]\n' +
-      (tags ? 'tags: [' + tags + ']\n' : '') +
-      (f.summary.value.trim() ? 'summary: "' + f.summary.value.trim().replace(/"/g, "'") + '"\n' : '') +
-      '---\n\n' + body + '\n';
-
-    var path = DIR + '/' + slug + '.md';
-    say('保存中…');
-
-    var payload = {
-      message: (currentSha ? 'edit: ' : 'post: ') + title,
-      content: b64enc(fm)
-    };
-    if (currentSha) payload.sha = currentSha;
-
-    api('/contents/' + path, {
-      method: 'PUT',
-      body: JSON.stringify(payload)
-    }).then(function (res) {
-      currentSha = res.content.sha;
-      currentPath = path;
-      say('已提交，约 1 分钟后上线', 'ok');
-      loadList();
-    }).catch(function (e) {
-      say('保存失败：' + e.message, 'err');
-    });
-  });
-
-  // ---------- 初始化 ----------
-  if (sessionStorage.getItem(K_UNLOCK) === '1') {
-    gate.hidden = true;
-    app.hidden = false;
-    afterUnlock();
   }
 })();
 </script>
