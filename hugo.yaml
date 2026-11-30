@@ -95,7 +95,7 @@ params:
     - "足球"
     - "技术"
     - "音乐"
-    - "烹饪"
+    - "生活"
 
   socialIcons:
     - name: github
