@@ -50,7 +50,7 @@ params:
   ShowBreadCrumbs: true
   ShowCodeCopyButtons: true
   ShowWordCount: true
-  ShowRssButtonInSectionTermList: true
+  ShowRssButtonInSectionTermList: false
   ShowFullTextinRSS: true
   UseHugoToc: true
   hideSummary: false
