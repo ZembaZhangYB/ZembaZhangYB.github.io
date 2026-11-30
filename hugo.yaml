@@ -76,6 +76,7 @@ params:
     enabled: true
     title: "Zemba Zhang"
     subtitle: "Data Infra · Data Agent · Data for L4"
+    motto: '"一直在路上！"'
     imageUrl: "/me.jpg"
     imageTitle: "Zemba Zhang"
     imageWidth: 170
@@ -120,10 +121,6 @@ menu:
       name: 成果
       url: /publications/
       weight: 20
-    - identifier: categories
-      name: 分类
-      url: /categories/
-      weight: 15
     - identifier: projects
       name: 项目
       url: /projects/
