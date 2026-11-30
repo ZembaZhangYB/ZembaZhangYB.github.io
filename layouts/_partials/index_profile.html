@@ -54,6 +54,25 @@
         {{- with .motto }}
         <p class="profile-motto">{{ . }}</p>
         {{- end }}
+
+        <div class="visitor-counter" id="visitor-counter" hidden>
+            <span>你是第 <b id="busuanzi_value_site_uv">…</b> 个访问的游客，欢迎！</span>
+        </div>
     </div>
     {{- end}}
 </div>
+<script defer src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+<script>
+(function () {
+  var box = document.getElementById('visitor-counter');
+  var val = document.getElementById('busuanzi_value_site_uv');
+  if (!box || !val) return;
+  var tries = 0;
+  var timer = setInterval(function () {
+    tries++;
+    var n = (val.textContent || '').trim();
+    if (/^\d+$/.test(n)) { box.hidden = false; clearInterval(timer); }
+    else if (tries > 25) { clearInterval(timer); }
+  }, 200);
+})();
+</script>

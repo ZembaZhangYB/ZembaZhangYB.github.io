@@ -1,6 +1,5 @@
 ---
 title: "项目"
-description: "实习与项目经历"
 ShowToc: false
 ShowReadingTime: false
 ---

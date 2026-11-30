@@ -1,0 +1,129 @@
+{{- define "main" }}
+
+<header class="page-header">
+  <h1>{{ .Title }}</h1>
+</header>
+
+<div class="gb-toolbar">
+  <a id="gb-write" class="gb-write" href="#" target="_blank" rel="noopener">写留言</a>
+  <button id="gb-refresh" class="gb-refresh" type="button">刷新</button>
+</div>
+
+<div id="gb-status" class="gb-status">加载中…</div>
+<div id="gb-grid" class="gb-grid"></div>
+
+<script>
+(function () {
+  var OWNER = 'ZembaZhangYB';
+  var REPO = 'ZembaZhangYB.github.io';
+  var LABEL = 'guestbook';
+
+  var grid = document.getElementById('gb-grid');
+  var status = document.getElementById('gb-status');
+  var writeBtn = document.getElementById('gb-write');
+  var refreshBtn = document.getElementById('gb-refresh');
+
+  writeBtn.href = 'https://github.com/' + OWNER + '/' + REPO +
+    '/issues/new?labels=' + LABEL + '&title=' + encodeURIComponent('[留言] ');
+
+  function setStatus(text, kind) {
+    status.textContent = text || '';
+    status.className = 'gb-status' + (kind ? ' gb-status-' + kind : '');
+    status.hidden = !text;
+  }
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+
+  function renderCard(issue) {
+    var card = el('article', 'gb-card');
+
+    var head = el('div', 'gb-head');
+    var avatar = document.createElement('img');
+    avatar.className = 'gb-avatar';
+    avatar.loading = 'lazy';
+    avatar.src = (issue.user && issue.user.avatar_url) || '';
+    avatar.alt = (issue.user && issue.user.login) || '';
+    head.appendChild(avatar);
+
+    var who = el('div', 'gb-who');
+    var name = el('a', 'gb-name', (issue.user && issue.user.login) || '匿名');
+    if (issue.user && issue.user.html_url) {
+      name.href = issue.user.html_url;
+      name.target = '_blank';
+      name.rel = 'noopener';
+    }
+    who.appendChild(name);
+    var time = el('time', 'gb-time', new Date(issue.created_at).toLocaleString('zh-CN', {
+      year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit'
+    }));
+    who.appendChild(time);
+    head.appendChild(who);
+    card.appendChild(head);
+
+    var title = (issue.title || '').replace(/^\[留言\]\s*/, '').trim();
+    if (title) card.appendChild(el('h3', 'gb-title', title));
+
+    if (issue.body) {
+      var body = el('p', 'gb-body', issue.body.length > 400 ? issue.body.slice(0, 400) + '…' : issue.body);
+      card.appendChild(body);
+    }
+
+    var foot = el('div', 'gb-foot');
+    var link = el('a', 'gb-link', '查看 / 回复');
+    link.href = issue.html_url;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    foot.appendChild(link);
+    card.appendChild(foot);
+
+    return card;
+  }
+
+  function load() {
+    grid.innerHTML = '';
+    setStatus('加载中…');
+    var url = 'https://api.github.com/repos/' + OWNER + '/' + REPO +
+      '/issues?state=all&per_page=50&sort=created&direction=desc';
+
+    fetch(url, { headers: { 'Accept': 'application/vnd.github+json' } })
+      .then(function (r) {
+        if (r.status === 403 || r.status === 429) {
+          throw new Error('rate');
+        }
+        if (!r.ok) throw new Error('http ' + r.status);
+        return r.json();
+      })
+      .then(function (items) {
+        items = items.filter(function (i) {
+          if (i.pull_request) return false;
+          var byTitle = (i.title || '').indexOf('[留言]') === 0;
+          var byLabel = (i.labels || []).some(function (l) { return l.name === LABEL; });
+          return byTitle || byLabel;
+        });
+        if (!items.length) {
+          setStatus('还没有留言。点上面的「写留言」说点什么吧。', 'empty');
+          return;
+        }
+        setStatus('');
+        items.forEach(function (i) { grid.appendChild(renderCard(i)); });
+      })
+      .catch(function (err) {
+        if (err.message === 'rate') {
+          setStatus('GitHub 接口调用太频繁了，稍后再试试。', 'error');
+        } else {
+          setStatus('留言加载失败，请稍后重试。', 'error');
+        }
+      });
+  }
+
+  refreshBtn.addEventListener('click', load);
+  load();
+})();
+</script>
+
+{{- end }}

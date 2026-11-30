@@ -1,6 +1,5 @@
 ---
 title: "成果"
-description: "论文、专利与其他成果"
 ShowToc: false
 ShowReadingTime: false
 ---
