@@ -23,5 +23,6 @@ hideMeta: true
 
 - GitHub：[ZembaZhangYB](https://github.com/ZembaZhangYB)
 - Email：zembazhangyb@163.com
+- Telegram：[@zzzGustavo42](https://t.me/zzzGustavo42)
 - Steam：965343005 @加藤惠今天吃雪绵豆沙
 - 微信公众号：@舟扬波
