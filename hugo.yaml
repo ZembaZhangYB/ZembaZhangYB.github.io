@@ -96,6 +96,7 @@ params:
     - "技术"
     - "音乐"
     - "生活"
+    - "新年OKR"
 
   socialIcons:
     - name: github
