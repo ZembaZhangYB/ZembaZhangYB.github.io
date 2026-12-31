@@ -130,10 +130,6 @@ menu:
       name: 留言
       url: /guestbook/
       weight: 45
-    - identifier: editor
-      name: 编辑
-      url: /editor/
-      weight: 60
     - identifier: about
       name: 你好
       url: /about/
